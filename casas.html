@@ -394,7 +394,7 @@ ul { list-style: none; }
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
       PT
     </button>
-    <a href="mailto:contato@mdhomevillas.com?subject=Reserva%20%C2%B7%20Home%20%26%20Villas" class="nav__login">
+    <a href="https://mdgest.stays.net/pt/search" class="nav__login">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
       Reservar
     </a>
@@ -423,7 +423,7 @@ ul { list-style: none; }
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
         PT
       </button>
-      <a href="mailto:contato@mdhomevillas.com?subject=Reserva%20%C2%B7%20Home%20%26%20Villas" class="btn-primary">Reservar</a>
+      <a href="https://mdgest.stays.net/pt/search" class="btn-primary">Reservar</a>
     </div>
   </div>
 </div>
@@ -494,7 +494,7 @@ ul { list-style: none; }
         <p class="casa-item__desc">Uma casa baixa de linhas limpas, cobogós artesanais e piscina de borda contínua, a alguns minutos do vento da Taíba.</p>
         <div class="casa-item__chips"><span>3 suítes</span><span>6 hóspedes</span><span>Café da manhã incluso</span></div>
         <div class="casa-item__actions">
-          <a class="casa-item__btn js-reservar" data-casa="casa-zama" href="mailto:contato@mdhomevillas.com?subject=Reserva%20%C2%B7%20Casa%20Zam%C3%A1">Reservar</a>
+          <a class="casa-item__btn js-reservar" data-casa="casa-zama" href="https://mdgest.stays.net/pt/apartment/GD02J/casa-zama">Reservar</a>
           <a class="casa-item__link" href="casa-zama.html">Conhecer a casa</a>
         </div>
       </div>
@@ -536,16 +536,26 @@ ul { list-style: none; }
     if(extra)q.set('casa',extra);
     return q.toString();
   }
-  // Quando o motor da Stays estiver no ar, os links Reservar passam a apontar para ele
+  // Motor de reservas: Stays (mdgest.stays.net). Com as duas datas preenchidas e até 6 hóspedes,
+  // "Ver disponibilidade" abre a busca do Stays com check-in, check-out e hóspedes.
+  var STAYS_SEARCH='https://mdgest.stays.net/pt/search', STAYS_ZAMA='https://mdgest.stays.net/pt/apartment/GD02J/casa-zama';
+  function staysQuery(){
+    var ci=document.getElementById('fIn').value, co=document.getElementById('fOut').value, n=parseInt(hosp.value,10);
+    var q=new URLSearchParams(); if(ci)q.set('from',ci); if(co)q.set('to',co); if(n)q.set('persons',String(Math.min(n,6)));
+    return q.toString();
+  }
   var filtroForm=document.getElementById('filtro');
   if(filtroForm){filtroForm.addEventListener('submit',function(e){
     e.preventDefault(); aplica();
+    var ci=document.getElementById('fIn').value, co=document.getElementById('fOut').value, n=parseInt(hosp.value,10);
+    if(ci&&co&&n<=6){ location.href=STAYS_SEARCH+'?'+staysQuery(); return; }
     var grade=document.querySelector('.casas-grid');
     if(grade)grade.scrollIntoView({behavior:'smooth',block:'start'});
   });}
   document.querySelectorAll('.js-reservar').forEach(function(a){
     a.addEventListener('click',function(e){
       e.preventDefault();
+      if(a.getAttribute('data-casa')==='casa-zama'){ var qs=staysQuery(); location.href=STAYS_ZAMA+(qs?'?'+qs:''); return; }
       var casa=a.getAttribute('data-casa')==='vila-vento'?'Vila Vento · Bangalô Duna':'Casa Zamá';
       var ci=document.getElementById('fIn').value, co=document.getElementById('fOut').value;
       var corpo='Casa: '+casa+'%0D%0ACheck-in: '+(ci||'a combinar')+'%0D%0ACheck-out: '+(co||'a combinar')+'%0D%0AH\u00f3spedes: '+document.getElementById('fHosp').value;
@@ -580,6 +590,7 @@ ul { list-style: none; }
         <li><a href="#">Política de privacidade</a></li>
         <li><a href="#">Termos de uso</a></li>
         <li><a href="mailto:contato@mdhomevillas.com">contato@mdhomevillas.com</a></li>
+        <li><a href="https://mdgest.stays.net/pt/">Localizar minha reserva</a></li>
       </ul>
     </div>
   </div>
@@ -638,6 +649,6 @@ if(hamburger){
   setTimeout(tone,300);
 })();
 </script>
-<script src="i18n.js?v=20261214"></script>
+<script src="i18n.js?v=20261214b"></script>
 </body>
 </html>

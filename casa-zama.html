@@ -853,6 +853,16 @@ input { font: inherit; }
 }
 .booking__cta:hover { background: var(--gold-100); }
 .booking__cta svg { width: 14px; height: 14px; }
+.booking__form { margin: 0 0 var(--s3); }
+.booking__field { display: block; }
+.booking__field input, .booking__guests select {
+  border: 0; background: transparent; width: 100%; outline: none;
+  font-family: var(--body); font-weight: 500; font-size: 13px; color: var(--navy-100);
+  padding: 0; margin: 0;
+}
+.booking__guests { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
+.booking__guests select { text-align: right; appearance: auto; cursor: pointer; }
+.booking__cta { border: 0; cursor: pointer; }
 
 .booking__note {
   font-family: var(--body);
@@ -1204,7 +1214,7 @@ input { font: inherit; }
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
       PT
     </button>
-    <a href="mailto:contato@mdhomevillas.com?subject=Reserva%20%C2%B7%20Home%20%26%20Villas" class="nav__login">
+    <a href="https://mdgest.stays.net/pt/search" class="nav__login">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
     Reservar
   </a>
@@ -1233,7 +1243,7 @@ input { font: inherit; }
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
         PT
       </button>
-      <a href="mailto:contato@mdhomevillas.com?subject=Reserva%20%C2%B7%20Home%20%26%20Villas" class="btn-primary">Reservar</a>
+      <a href="https://mdgest.stays.net/pt/search" class="btn-primary">Reservar</a>
     </div>
   </div>
 </div>
@@ -1565,14 +1575,28 @@ input { font: inherit; }
           </div>
         </div>
 
-        <p class="booking__note" style="text-align:left; margin:0 0 var(--s4);">Datas, valores e disponibilidade, em conversa direta com o concierge.</p>
-
-        <!-- Quando o motor da Stays estiver no ar, este link passa a apontar para ele -->
-        <a class="booking__cta" href="mailto:contato@mdhomevillas.com?subject=Reserva%20%C2%B7%20Casa%20Zam%C3%A1" style="display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;">
-          Consultar datas
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </a>
-        <p class="booking__note">O concierge responde em até um dia útil</p>
+        <!-- Motor de reservas: Stays. O formulário manda from, to e persons direto para a página da casa no Stays -->
+        <form class="booking__form" action="https://mdgest.stays.net/pt/apartment/GD02J/casa-zama" method="get">
+          <div class="booking__dates">
+            <label class="booking__field">
+              <span class="booking__field-lbl">Check-in</span>
+              <input class="booking__field-val" type="date" name="from" />
+            </label>
+            <label class="booking__field">
+              <span class="booking__field-lbl">Check-out</span>
+              <input class="booking__field-val" type="date" name="to" />
+            </label>
+          </div>
+          <label class="booking__guests">
+            <span class="booking__field-lbl">Hóspedes</span>
+            <select class="booking__field-val" name="persons"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+          </label>
+          <button class="booking__cta" type="submit">
+            Ver disponibilidade e preço
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </button>
+        </form>
+        <p class="booking__note">Reserva e pagamento online. O concierge acompanha do pedido ao check-in.</p>
 
         <div class="booking__transfer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 17h14v-5H5zM3 12V7h18v5M7 17v3M17 17v3"/></svg>
@@ -1706,6 +1730,7 @@ input { font: inherit; }
       <div class="footer__col-title">Atendimento</div>
       <ul>
         <li><a href="mailto:contato@mdhomevillas.com">contato@mdhomevillas.com</a></li>
+        <li><a href="https://mdgest.stays.net/pt/">Localizar minha reserva</a></li>
       </ul>
     </div>
   </div>
@@ -1816,6 +1841,6 @@ input { font: inherit; }
   setTimeout(tone,300);
 })();
 </script>
-<script src="i18n.js?v=20261214"></script>
+<script src="i18n.js?v=20261214b"></script>
 </body>
 </html>
