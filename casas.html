@@ -499,13 +499,13 @@ ul { list-style: none; }
         </div>
       </div>
     </article>
-    <article class="casa-item reveal" data-max="12">
+    <article class="casa-item reveal" data-max="6">
       <a class="casa-item__media" href="vila-vento.html"><img src="images/vila-vento/piscina-area-comum-lg.jpg" alt="Vila Vento" /></a>
       <div class="casa-item__body">
         <div class="casa-item__eyebrow">TAÍBA · VILA DO CHAPÉU</div>
         <div class="casa-item__name">Vila Vento</div>
         <p class="casa-item__desc">Quatro bangalôs independentes ao redor de uma área comum com cozinha, estar e piscina.</p>
-        <div class="casa-item__chips"><span>4 bangalôs</span><span>12 hóspedes</span><span>Café da manhã à la carte</span></div>
+        <div class="casa-item__chips"><span>Bangalô Duna</span><span>Até 3 hóspedes por bangalô</span><span>Café da manhã à la carte</span></div>
         <div class="casa-item__actions">
           <a class="casa-item__btn js-reservar" data-casa="vila-vento" href="mailto:contato@mdhomevillas.com?subject=Reserva%20%C2%B7%20Vila%20Vento">Reservar</a>
           <a class="casa-item__link" href="vila-vento.html">Conhecer a casa</a>
@@ -513,7 +513,7 @@ ul { list-style: none; }
       </div>
     </article>
   </div>
-  <p class="filtro__nota" id="filtroNota" style="display:none">Para mais de 6 hóspedes, a casa certa é o Vila Vento: os quatro bangalôs juntos recebem até 12.</p>
+  <p class="filtro__nota" id="filtroNota" style="display:none">Para mais de 6 hóspedes, escreva para contato@mdhomevillas.com e o concierge desenha a estadia com você.</p>
 </section>
 
 <script>
@@ -546,7 +546,7 @@ ul { list-style: none; }
   document.querySelectorAll('.js-reservar').forEach(function(a){
     a.addEventListener('click',function(e){
       e.preventDefault();
-      var casa=a.getAttribute('data-casa')==='vila-vento'?'Vila Vento':'Casa Zamá';
+      var casa=a.getAttribute('data-casa')==='vila-vento'?'Vila Vento · Bangalô Duna':'Casa Zamá';
       var ci=document.getElementById('fIn').value, co=document.getElementById('fOut').value;
       var corpo='Casa: '+casa+'%0D%0ACheck-in: '+(ci||'a combinar')+'%0D%0ACheck-out: '+(co||'a combinar')+'%0D%0AH\u00f3spedes: '+document.getElementById('fHosp').value;
       location.href='mailto:contato@mdhomevillas.com?subject='+encodeURIComponent('Reserva · '+casa)+'&body='+corpo;
@@ -638,6 +638,6 @@ if(hamburger){
   setTimeout(tone,300);
 })();
 </script>
-<script src="i18n.js?v=20260901c"></script>
+<script src="i18n.js?v=20261214"></script>
 </body>
 </html>
